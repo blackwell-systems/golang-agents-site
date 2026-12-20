@@ -10,6 +10,7 @@ level: intermediate
 date: 2026-10-19
 weight: 20
 art: go-errors
+stdlib: covers errors in chapter 5: wrapping, joining, `errors.Is` and `errors.AsType`, and cleanup with `defer`.
 ---
 
 Most Go programs have one reader for their errors: the code that called them, and in the end the person who runs the program.

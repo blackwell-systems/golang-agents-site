@@ -10,6 +10,7 @@ level: intermediate
 date: 2026-10-19
 weight: 10
 art: go-context
+stdlib: covers `context` in chapter 12, for any Go program: cancellation, deadlines, causes, and request values.
 ---
 
 An agent run makes many slow calls: a model call that takes half a minute, a tool that runs a test suite, another model call, and so on for dozens of turns.

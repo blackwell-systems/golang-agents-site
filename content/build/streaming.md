@@ -10,6 +10,7 @@ level: intermediate
 date: 2026-10-18
 weight: 30
 art: ch06
+stdlib: covers `bufio` in chapter 9, including the line limit a `Scanner` sets and how to raise it. The chapter is complete in the free sample.
 ---
 
 An agent that waits for whole replies gives its user long stretches of nothing.

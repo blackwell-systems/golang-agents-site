@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/yuin/goldmark"
 )
 
 func TestExcerpt(t *testing.T) {
@@ -63,6 +65,28 @@ func TestFrontMatter(t *testing.T) {
 	}
 	if _, _, err := frontMatter([]byte("---\ntitel: x\n---\n")); err == nil {
 		t.Error("frontMatter with a misspelled key: no error")
+	}
+}
+
+func TestStdlib(t *testing.T) {
+	got, err := inline(goldmark.New(), "covers `io` in chapter 8.")
+	if err != nil || got != "covers <code>io</code> in chapter 8." {
+		t.Errorf("inline = %q, %v", got, err)
+	}
+	for _, src := range []string{"one\n\ntwo", "- item", "a \u2014 b"} {
+		if _, err := inline(goldmark.New(), src); err == nil {
+			t.Errorf("inline(%q): no error", src)
+		}
+	}
+	p := &Page{Section: "go", Meta: Meta{
+		Title: "T", Description: "D", Layout: "article", Level: "beginner", Date: "2026-12-20", Stdlib: "covers it.",
+	}}
+	if err := p.check(); err != nil {
+		t.Errorf("check with stdlib: %v", err)
+	}
+	p.Next = true
+	if err := p.check(); err == nil {
+		t.Error("check with stdlib and next: no error")
 	}
 }
 

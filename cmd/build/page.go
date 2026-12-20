@@ -27,10 +27,11 @@ type Page struct {
 	URL     string // the site path, such as "/basics/agent-loop/"
 	Section string // the section's directory, or "" outside sections
 	Meta
-	Body     template.HTML
-	BookHTML template.HTML // BookLine, rendered
-	TOC      []TOCItem     // the h2 headings, for guides
-	Share    *shareCard    // its share image in static/og/, or nil for the generic one
+	Body       template.HTML
+	BookHTML   template.HTML // BookLine, rendered
+	StdlibHTML template.HTML // Stdlib, rendered, without its paragraph tags
+	TOC        []TOCItem     // the h2 headings, for guides
+	Share      *shareCard    // its share image in static/og/, or nil for the generic one
 }
 
 // Meta is a page's front matter: "key: value" lines between two "---"
@@ -53,6 +54,7 @@ type Meta struct {
 	Work        bool   // close with a line pointing at /work-with-me/
 	Beyond      bool   // a topic the book doesn't cover; the footer says so
 	Next        bool   // a topic the second book covers in depth; the footer says so
+	Stdlib      string // what The Go Standard Library covers of the topic, in Markdown, to follow its title in the footer
 	Draft       bool   // kept out of the build: no page, sitemap, feed, or nav entry
 	Art         string // an illustration from cmd/build/art.go, such as "ch04"
 	BookID      string // on a book layout page, which book it is in books; empty is the first
@@ -213,6 +215,12 @@ func (p *Page) check() error {
 	if p.Guide() && p.Date == "" {
 		return fmt.Errorf("an article needs a date")
 	}
+	if p.Stdlib != "" && !p.Guide() {
+		return fmt.Errorf("stdlib is only for guides")
+	}
+	if p.Stdlib != "" && p.Next {
+		return fmt.Errorf("stdlib and next: the book card holds one extra book")
+	}
 	if _, ok := arts[p.Art]; p.Art != "" && !ok {
 		return fmt.Errorf("art %q: not in arts (cmd/build/art.go)", p.Art)
 	}
@@ -280,6 +288,8 @@ func (m *Meta) set(key, val string) error {
 		m.Level = val
 	case "book":
 		m.BookLine = val
+	case "stdlib":
+		m.Stdlib = val
 	case "art":
 		m.Art = val
 	case "bookid":
@@ -338,7 +348,31 @@ func (p *Page) render(md goldmark.Markdown, code *codeRoot) error {
 		}
 		p.BookHTML = line
 	}
+	if p.Stdlib != "" {
+		line, err := inline(md, p.Stdlib)
+		if err != nil {
+			return fmt.Errorf("%s: stdlib: %w", p.Source, err)
+		}
+		p.StdlibHTML = line
+	}
 	return nil
+}
+
+// inline renders one paragraph of Markdown without its paragraph tags.
+func inline(md goldmark.Markdown, src string) (template.HTML, error) {
+	if strings.Contains(src, "—") || strings.Contains(src, "&mdash;") {
+		return "", fmt.Errorf("an em dash: the prose rules ban them")
+	}
+	var buf bytes.Buffer
+	if err := md.Convert([]byte(src), &buf); err != nil {
+		return "", err
+	}
+	s, ok := strings.CutPrefix(strings.TrimSpace(buf.String()), "<p>")
+	s, end := strings.CutSuffix(s, "</p>")
+	if !ok || !end || strings.Contains(s, "<p>") {
+		return "", fmt.Errorf("%q: want one paragraph", src)
+	}
+	return template.HTML(s), nil
 }
 
 // convert renders Markdown, and returns any error the code excerpts or

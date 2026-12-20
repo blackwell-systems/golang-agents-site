@@ -10,6 +10,7 @@ level: intermediate
 date: 2026-10-19
 weight: 60
 art: go-goroutines
+stdlib: teaches goroutines, channels, and `select` in chapter 7, and covers the `sync` package in chapter 10.
 ---
 
 Go makes starting concurrent work cheap: `go f()` is all it takes.

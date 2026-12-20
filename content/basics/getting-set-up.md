@@ -9,6 +9,7 @@ level: beginner
 date: 2026-10-19
 weight: 5
 art: getting-set-up
+stdlib: teaches the Go language in its first seven chapters, for people who already know how to program.
 ---
 
 Every example on this site is a Go program in one public repository, and every one of them runs on your machine without an API key.

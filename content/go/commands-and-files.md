@@ -10,6 +10,7 @@ level: intermediate
 date: 2026-10-20
 weight: 80
 art: commands-and-files
+stdlib: covers running commands with `os/exec` in chapter 31, and files, paths, and `os.Root` in chapter 24.
 ---
 
 A coding agent's most useful tools reach outside the Go process.

@@ -8,8 +8,10 @@ chapters: 2, 5, 6, 9, 12
 stage: 2
 level: intermediate
 date: 2026-10-19
+updated: 2026-12-20
 weight: 40
 art: go-http
+stdlib: covers `net/http` in chapter 38, for clients and servers, including when a connection is reused.
 ---
 
 A model API is an ordinary HTTPS endpoint with unusual traffic.
@@ -105,9 +107,10 @@ Which errors are worth retrying is decided by `Classify`, described on the [erro
 
 ## Keep connections reusable
 
-A connection goes back to the pool only when its response body has been read to the end and closed.
-`defer resp.Body.Close()` after every successful request is the rule, and reading the whole body, as `readResponse` does, is what lets the connection be reused.
-Code that gives up on a response early, and expects more requests to the same host, reads what is left with `io.Copy(io.Discard, resp.Body)` before closing it.
+A connection goes back to the pool only after its response body is closed.
+`defer resp.Body.Close()` after every successful request is the rule, and reading the body to the end, as `readResponse` does, leaves the connection ready for the next request.
+Code can also give up on a response early: since Go 1.27, closing an HTTP/1 body reads what is left, up to a limit, so the connection can often still be reused.
+When much more than that is left, the connection is dropped, and the next request opens a new one.
 
 ## RoundTrippers: where tests and faults plug in
 

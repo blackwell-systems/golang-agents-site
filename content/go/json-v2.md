@@ -8,8 +8,10 @@ chapters: 2, 4, 7, 8, 10, 15
 stage: all
 level: intermediate
 date: 2026-10-19
+updated: 2026-12-20
 weight: 30
 art: go-json
+stdlib: covers JSON in chapter 26: `encoding/json`, `encoding/json/v2`, and `jsontext`, and what changes when you move from one to the other.
 ---
 
 Everything an agent says to a model API is JSON: the request, the reply, each tool's definition, and the arguments of every [tool call](/basics/tool-calling/), which a model wrote and which are sometimes wrong.
@@ -61,7 +63,7 @@ Each row below was checked with a small program built with Go 1.27, decoding and
 | Input or value | `encoding/json` | `encoding/json/v2` |
 | --- | --- | --- |
 | `{"TOOL_NAME": "x"}` into a field tagged `tool_name` | matches, ignoring case | doesn't match; the field stays empty, with no error |
-| `{"tool_name": "x"}` into an untagged field `ToolName` | matches | doesn't match |
+| `{"toolname": "x"}` into an untagged field `ToolName` | matches, ignoring case | doesn't match |
 | a nil slice or map | `null` | `[]` or `{}` |
 | `omitempty` on an `int` that is 0 | left out | written as `0` |
 | a string with invalid UTF-8 | accepted | an error, on encode and decode |
@@ -174,7 +176,7 @@ A run that holds such a call still has to be saved, and raw invalid JSON can't b
 
 ## Smaller things worth knowing
 
-- **`json:",inline"`** promotes a field's members into the parent object. v2 already does this for an embedded struct without a JSON name, and the tag makes it explicit; it works on a named field too. The agent's price table uses it so a long-prompt tier carries the same fields as the base price.
+- **`json:",embed"`** promotes the members of a named field into the parent object. An embedded struct without a JSON name needs no tag, because v2 promotes its members already. The agent's price table embeds a struct this way, so a long-prompt tier carries the same fields as the base price.
 - **`json.MarshalWrite` and `json.UnmarshalRead`** encode to an `io.Writer` and decode from an `io.Reader`.
 - **`jsontext.Value`** has methods of its own: `Kind`, `IsValid`, and `Canonicalize`, which the tool digest above uses to put a schema in a standard form before hashing it.
 

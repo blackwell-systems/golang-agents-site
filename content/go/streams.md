@@ -8,8 +8,10 @@ chapters: 6
 stage: 2
 level: intermediate
 date: 2026-10-23
+updated: 2026-12-20
 weight: 50
 art: go-streams
+stdlib: covers `io` in chapter 8 and `bufio` in chapter 9: what a short read means, how a `Scanner` ends, and when to flush a writer. Both chapters are complete in the free sample.
 ---
 
 A language model writes its reply one token at a time (a token is a short piece of text, often a word or part of one).
@@ -216,7 +218,7 @@ The usual form is one line, right after the error check:
 ```
 
 The `defer` runs however the function ends, whether the loop finished, the consumer broke out, or an error stopped it.
-The `net/http` documentation says the default transport may not reuse a connection when the body is not read to completion and closed, so a skipped `Close` also costs the reuse that [the HTTP client page](/go/http-client/#keep-connections-reusable) describes.
+Since Go 1.27, closing an HTTP/1 body early also reads what is left, up to a limit, so that the connection can be reused; a skipped `Close` costs the reuse that [the HTTP client page](/go/http-client/#keep-connections-reusable) describes.
 
 **Notice a stream that goes quiet.**
 A connection can stay open while the server sends nothing at all, and a `Read` on it can then wait with no end in sight.

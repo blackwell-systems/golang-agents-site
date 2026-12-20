@@ -10,7 +10,7 @@ The build skips this file; it is not a page.
 - Code comes only from the public repository, through an include block (`include=` and `tag=`), so every excerpt is tested code and its caption links to the exact lines. Excerpts stay small: one or two per page, under about 30 lines each.
 - Every number comes from the book or the code, with its chapter cited. No new measurements.
 - The prose rules of the book apply: plain and specific, no em dashes, no hype, none of the banned words, nothing disparaging about other languages or frameworks.
-- The book appears in the nav, on its own page, and in one line at the end of each guide. Nowhere else.
+- *Building AI Agents in Go* appears in the nav, on its own page, and in the card at the end of each guide. That card may hold one more row, for another of the author's books that covers the guide's topic. Neither is offered inside a guide's text.
 - Status: **published** pages are built; **draft** pages (`draft: true` in front matter) are written and kept on disk but left out of the build until the author has reviewed them. As of 2026-10-18 the first batch is published: home, book, glossary, the section pages, the agent loop, tool calling, the 79-of-80 finding, and the ch01 and ch04 examples, plus Work with me.
 
 ## Pages that aren't guides

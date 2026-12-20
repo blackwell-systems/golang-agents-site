@@ -8,8 +8,10 @@ chapters: 6, 9, 11, 12
 stage: all
 level: intermediate
 date: 2026-10-19
+updated: 2026-12-20
 weight: 70
 art: go-iterators
+stdlib: covers iterators in chapter 6, with the generics they are built on and `iter.Pull`, which takes values one at a time.
 ---
 
 An agent produces things over time: the pieces of a streamed reply, then a tool call, then its result, then the next turn.
@@ -27,7 +29,8 @@ The square brackets hold [type parameters](/glossary/#type-parameter): `iter.Seq
 
 `for v := range seq { ... }` calls `seq` with a `yield` function made from the loop's body.
 Each call to `yield` runs the body once.
-When the body finishes normally, `yield` returns true and the iterator goes on; when the body leaves the loop, with `break`, `return`, or a panic, `yield` returns false, and the iterator must stop.
+When the body finishes normally, `yield` returns true and the iterator goes on; when the body leaves the loop with `break` or `return`, `yield` returns false, and the iterator must stop.
+A panic in the body passes through the iterator instead: `yield` doesn't return, and only the iterator's deferred calls run.
 Calling `yield` again after it returned false is a bug the runtime catches: the program panics with "range function continued iteration after function for loop body returned false".
 
 The iterator runs in the caller's goroutine, and nothing happens until the caller ranges over it.

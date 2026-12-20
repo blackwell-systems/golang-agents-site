@@ -70,6 +70,8 @@ date: 2026-10-18                       # required for guides
 updated: 2026-10-20                    # optional
 weight: 20                             # order in its section
 book: A custom closing line, in Markdown.   # optional
+stdlib: covers `io` in chapter 8.       # optional; adds a row for The Go Standard Library, this text after its title
+next: true                             # optional; adds a row for the second agents book; not with stdlib
 work: true                             # optional; adds the "Building this at work?" line
 art: ch04                              # optional; the book's opener shown beside the title (cmd/build/art.go)
 draft: true                            # optional; keeps the page out of the build
@@ -178,8 +180,8 @@ It needs ImageMagick 7, `avifenc`, and `cwebp`. The CSS, the fonts, and `favicon
 - There is no free web edition of the book. Pages are original and short, answer one question, and show small excerpts from the public, Apache 2.0 companion code; the book has the full build, the tests, and the depth.
 - Every figure comes from the book or the code, with its chapter cited. No new measurements.
 - The book's prose rules apply: no em dashes, no hype, nothing disparaging about other languages or frameworks.
-- The book appears in the nav, on `/book/`, and in one line at the end of each guide.
+- The book appears in the nav, on `/book/`, and in the card at the end of each guide. The card may hold one more row, for another of the author's books that covers the topic (`next` or `stdlib`, not both).
 - Never use the Go logo; "Go" is plain text. The footer keeps the non-affiliation line and the gopher credit.
 - Keep the site free of external requests: fonts, images, and scripts are served from here. The one exception is `/work-with-me/`, whose contact form loads Cloudflare Turnstile from `challenges.cloudflare.com` and posts to `https://blackwell-systems.com/api/contact` (the same endpoint as blackwell-systems.com/contact, which allows this origin).
-- The site names no rates or prices for consulting; the book page's $29 is the only price.
+- The site names no rates or prices for consulting; the books' own prices ($29, and $49 for *The Go Standard Library*) are the only ones.
 - The theme follows the visitor's system setting (`prefers-color-scheme`); the header toggle overrides it and remembers the choice in the browser. The light theme is the light edition's palette.

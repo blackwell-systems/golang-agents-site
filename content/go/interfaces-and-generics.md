@@ -10,6 +10,7 @@ level: intermediate
 date: 2026-10-26
 weight: 5
 art: go-interfaces
+stdlib: teaches methods and interfaces in chapter 4, and generics in chapter 6.
 ---
 
 An agent's code is a few small parts that other code plugs into: a model it calls, tools it runs, and a policy that decides what each request holds.
