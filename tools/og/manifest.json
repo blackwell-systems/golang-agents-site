@@ -192,8 +192,8 @@
     "hash": "08e06aa4e58439db168611ef1b13fce2d01caf97327bdcb9964265d6739db360"
   },
   "og/go.jpg": {
-    "spec": "53c6859058a3a2fd28519bb471c9742cd07a5ebaedf0d47b4a85722c7c0663e3",
-    "hash": "ac2bfccfb2fe4e018fa7b280d6e52f365dbee68c32b4a4d7969500e977d0552a"
+    "spec": "ccb20ddc7782dafd6b66f31c7de79fe41d9ff5d99dd691e2f243c4da99ed5704",
+    "hash": "9c1447d0f111cfbf88aebfefc305bc8979f54c605d505d492a7b3e1240229b73"
   },
   "og/go/commands-and-files.jpg": {
     "spec": "c869aa23bd86e9b2b4752b9042060ecd786de86168742822a0599debe81dc721",
@@ -222,6 +222,10 @@
   "og/go/iterators.jpg": {
     "spec": "c917f81af01cf68d96f62888d75aec9e1a91c110b05e86a84f4565ceab6e8acb",
     "hash": "e74610313564a546fc678df62a11473560c95a37ce43d8236610e18fdd7c640d"
+  },
+  "og/go/json-missing-null-zero.jpg": {
+    "spec": "f157617dd9913eaabf0b8a38b3cd5061853586248e2015e72885b9ae878eec4d",
+    "hash": "9c305e179966236b79c111aaf31452d2a24ee62c1050c80861dee554d631a6a6"
   },
   "og/go/json-v2.jpg": {
     "spec": "1394b07648fa0748642ca5bc97ca176329cef1e0cf3f15ea16c791d264f254c0",

@@ -89,6 +89,7 @@ Every field is tagged, and most use `omitzero`:
 `omitzero` leaves a field out when it holds its type's zero value, which for an `int` is 0, the case `omitempty` no longer covers.
 Without it, `MaxTokens` would go out as `"max_tokens": 0` on every request, a request for an empty reply.
 Where zero is a meaningful setting, the field is a pointer: `Temperature` is `*float64`, so "not set" is `nil` and a temperature of 0 is sent.
+[Missing, null, or zero](/go/json-missing-null-zero/) covers that choice, and how each package treats a `null`.
 
 `ReasoningDetails` is a `jsontext.Value`, raw JSON kept exactly as it arrived.
 Some models return reasoning that must be sent back unchanged on the next turn; the client never needs to know its structure, so it stores the bytes and writes them back as they were.
