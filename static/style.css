@@ -3664,7 +3664,6 @@ body::after {
 /* In a guide's card, both covers are the same width. */
 .book-card .book-two-cover { justify-self: stretch; }
 .book-card .book-two-cover img { width: 100%; }
-.book-two-links { display: block; margin-top: 0.35rem; }
 
 /* On the home page the cover is larger, so book 2 keeps the card's proportion. */
 .home-book-grid .book-two-cover img { width: 6.5rem; }

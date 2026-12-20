@@ -139,7 +139,12 @@
         <source type="image/webp" srcset="/img/cover2-360.webp 360w" sizes="5.5rem">
         <img src="/img/cover2-720.jpg" width="720" height="888" alt="" loading="lazy" decoding="async">
         </picture></a>
-          <p><span class="book-two-label">Book 2 · in progress{{with index .Books 1}}{{if .Progress}}, about {{.Progress}}% complete{{end}}{{end}}</span> <a href="/books/running-go-agents-in-production/"><cite>Running Go Agents in Production</cite></a> covers this topic in depth, for agents a company runs: identity, approval, audit, budgets, and a way to stop them.</p>
+          <div>
+            <p><span class="book-two-label">Book 2 · in progress{{with index .Books 1}}{{if .Progress}}, about {{.Progress}}% complete{{end}}{{end}}</span> <a href="/books/running-go-agents-in-production/"><cite>Running Go Agents in Production</cite></a> covers this topic in depth, for agents a company runs: identity, approval, audit, budgets, and a way to stop them.</p>
+            <div class="book-card-actions">
+              <a class="button primary" href="/books/running-go-agents-in-production/">About the book</a>
+            </div>
+          </div>
         </div>
         {{- end}}
         {{- with $.Page.StdlibHTML}}
@@ -149,8 +154,13 @@
         <source type="image/webp" srcset="/img/cover3-360.webp 360w" sizes="5.5rem">
         <img src="/img/cover3-720.jpg" width="720" height="888" alt="" loading="lazy" decoding="async">
         </picture></a>
-          <p><span class="book-two-label">Reference · Go 1.27</span> <a href="/books/#standard-library"><cite>The Go Standard Library</cite></a> {{.}}
-            <span class="book-two-links"><a href="{{$.Page.Tracked $.Site.StdlibStore}}">Get the book, $49</a> <span aria-hidden="true">·</span> <a href="/sample/the-go-standard-library-sample.pdf">Free sample<span class="visually-hidden"> of The Go Standard Library</span></a></span></p>
+          <div>
+            <p><span class="book-two-label">Reference · Go 1.27</span> <a href="/books/#standard-library"><cite>The Go Standard Library</cite></a> {{.}}</p>
+            <div class="book-card-actions">
+              <a class="button primary buy-link" href="{{$.Page.Tracked $.Site.StdlibStore}}">Buy the book, $49</a>
+              <a class="button secondary" href="/sample/the-go-standard-library-sample.pdf">Free sample<span class="visually-hidden"> of The Go Standard Library</span></a>
+            </div>
+          </div>
         </div>
         {{- end}}
       </aside>
