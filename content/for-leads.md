@@ -98,6 +98,6 @@ Retrieval from a team's own documents and memory between conversations are cover
 
 1. **The free code.** Clone the [repository](https://github.com/blackwell-systems/go-agents-book-code) and run `go run ./ch01` from its `code` directory; [Examples](/run/) lists every program and its command.
 2. **The reading paths.** [Start here](/start/) has an ordered path for engineers new to agents and one for engineers shipping soon.
-3. **The free sample.** The introduction and the first part of chapter 1, as a [PDF](/sample/building-ai-agents-in-go-sample-light.pdf).
+3. **The free sample.** The introduction and chapters 1 and 2, complete, as a [PDF](/sample/building-ai-agents-in-go-sample-light.pdf).
 4. **The book.** [*Building AI Agents in Go*](/book/) has the full build, the tests, the exercises, and the reasoning behind each decision. Team licenses are available; ask through [Work with me](/work-with-me/#contact).
 5. **A workshop.** A hands-on workshop in which the team builds an agent in Go from the loop up; [Work with me](/work-with-me/) describes it.
