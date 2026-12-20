@@ -128,7 +128,7 @@
           {{- end}}
           <p class="book-card-facts">17 chapters, 786 pages, standard library first: the PDF in five reading themes, the EPUB, and the companion code.</p>
           <div class="book-card-actions">
-            <a class="button primary buy-link" href="{{$.Site.Store}}">Buy the book, $29</a>
+            <a class="button primary buy-link" href="{{$.Page.Tracked $.Site.Store}}">Buy the book, $29</a>
             <a class="button secondary" href="/sample/building-ai-agents-in-go-sample-light.pdf">Free sample</a>
           </div>
         </div>
@@ -150,7 +150,7 @@
         <img src="/img/cover3-720.jpg" width="720" height="888" alt="" loading="lazy" decoding="async">
         </picture></a>
           <p><span class="book-two-label">Reference · Go 1.27</span> <a href="/books/#standard-library"><cite>The Go Standard Library</cite></a> {{.}}
-            <span class="book-two-links"><a href="https://blackwellsystems.gumroad.com/l/go-standard-library">Get the book, $49</a> <span aria-hidden="true">·</span> <a href="/sample/the-go-standard-library-sample.pdf">Free sample<span class="visually-hidden"> of The Go Standard Library</span></a></span></p>
+            <span class="book-two-links"><a href="{{$.Page.Tracked $.Site.StdlibStore}}">Get the book, $49</a> <span aria-hidden="true">·</span> <a href="/sample/the-go-standard-library-sample.pdf">Free sample<span class="visually-hidden"> of The Go Standard Library</span></a></span></p>
         </div>
         {{- end}}
       </aside>

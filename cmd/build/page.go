@@ -66,6 +66,14 @@ func (p *Page) Index() bool { return p.Layout == "section" }
 // Abs is the page's full URL.
 func (p *Page) Abs() string { return siteURL + p.URL }
 
+// Tracked is the store link url labeled with this page, so that the store
+// reports which page a visit and a sale came from. Gumroad counts a visit
+// only when source, medium, and campaign are all set.
+func (p *Page) Tracked(url string) string {
+	name := strings.ReplaceAll(strings.Trim(p.URL, "/"), "/", "-")
+	return url + "?utm_source=golang-agents&utm_medium=site&utm_campaign=" + cmp.Or(name, "home")
+}
+
 // Name is the page's short title.
 func (p *Page) Name() string { return cmp.Or(p.Short, p.Title) }
 

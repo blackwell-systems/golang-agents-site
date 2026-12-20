@@ -90,6 +90,17 @@ func TestStdlib(t *testing.T) {
 	}
 }
 
+func TestTracked(t *testing.T) {
+	for url, want := range map[string]string{
+		"/":            "s?utm_source=golang-agents&utm_medium=site&utm_campaign=home",
+		"/go/json-v2/": "s?utm_source=golang-agents&utm_medium=site&utm_campaign=go-json-v2",
+	} {
+		if got := (&Page{URL: url}).Tracked("s"); got != want {
+			t.Errorf("Tracked on %s = %q, want %q", url, got, want)
+		}
+	}
+}
+
 func TestText(t *testing.T) {
 	tests := []struct{ got, want string }{
 		{chapterText("1"), "chapter 1"},

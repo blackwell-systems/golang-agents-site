@@ -18,13 +18,13 @@ import (
 
 // Site is what every template sees about the whole site.
 type Site struct {
-	URL, Name, Tagline, Author, Repo, Store string
-	CSS                                     string // the stylesheet's path, with a version
-	Pages                                   []*Page
-	Sections                                []*Section
-	Guides                                  []*Page // every section's guides, in reading order
-	Held                                    []*Page // drafts this build holds back
-	Paths                                   []*Path // the reading paths on the start page
+	URL, Name, Tagline, Author, Repo, Store, StdlibStore string
+	CSS                                                  string // the stylesheet's path, with a version
+	Pages                                                []*Page
+	Sections                                             []*Section
+	Guides                                               []*Page // every section's guides, in reading order
+	Held                                                 []*Page // drafts this build holds back
+	Paths                                                []*Path // the reading paths on the start page
 }
 
 // Section is a section with its own page and the pages in it.
@@ -72,7 +72,7 @@ func newSite(pages, held []*Page, paths []*Path, static string) (*Site, error) {
 	sum := sha256.Sum256(css)
 	s := &Site{
 		URL: siteURL, Name: siteName, Tagline: siteTag, Author: author,
-		Repo: repoURL, Store: storeURL,
+		Repo: repoURL, Store: storeURL, StdlibStore: stdlibStoreURL,
 		CSS:   "/style.css?v=" + hex.EncodeToString(sum[:4]),
 		Pages: pages, Held: held, Paths: paths,
 	}

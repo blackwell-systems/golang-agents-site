@@ -74,6 +74,8 @@ const (
 	repoURL  = "https://github.com/blackwell-systems/go-agents-book-code"
 	codeRef  = "v1.9" // the tag (or branch) code links point at: v1.9 fixed the tool scope check's body parsing
 	storeURL = "https://blackwellsystems.gumroad.com/l/go-agents"
+	// stdlibStoreURL sells The Go Standard Library.
+	stdlibStoreURL = "https://blackwellsystems.gumroad.com/l/go-standard-library"
 )
 
 // section is one part of the site, with a directory under content/.
