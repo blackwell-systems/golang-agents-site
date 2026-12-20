@@ -3661,6 +3661,9 @@ body::after {
 .book-two p a cite { color: var(--ivory); }
 .book-two-label { display: block; font: 600 var(--fs-label, 0.72rem)/1.4 var(--label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.2rem; }
 
+/* In a guide's card, both covers are the same width. */
+.book-card .book-two-cover { justify-self: stretch; }
+.book-card .book-two-cover img { width: 100%; }
 .book-two-links { display: block; margin-top: 0.35rem; }
 
 /* On the home page the cover is larger, so book 2 keeps the card's proportion. */
