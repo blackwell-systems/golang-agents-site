@@ -3637,6 +3637,17 @@ body::after {
 .books-links { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: var(--space-2); }
 .books-links .icon { width: 0.9em; height: 0.9em; margin-left: 0.4em; }
 .books-head h1 { margin-bottom: var(--space-3); }
+/* The standard library reference, in a section of its own */
+.books-ref-grid { display: grid; gap: var(--space-6) var(--space-6); align-items: start; }
+.books-ref-text > h2 { margin: 0 0 var(--space-2); }
+.books-ref-text .books-links { margin-top: var(--space-5); }
+.books-ref-heading { margin: var(--space-6) 0 var(--space-4); }
+.books-reference .formats h4 { margin: 0 0 0.4rem; }
+.books-ref-note { max-width: 46rem; margin-top: var(--space-5); }
+@media (min-width: 860px) {
+  .books-ref-grid { grid-template-columns: 340px minmax(0, 1fr); }
+  .books-reference .books-cover { width: 340px; }
+}
 
 /* Book 2 beside book 1: a small cover and a line, on the home page and
    at the end of guides whose topic it covers. */

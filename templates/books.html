@@ -3,8 +3,8 @@
   <div class="wrap">
     <header class="books-head">
       <p class="eyebrow">Books by Dayna Blackwell</p>
-      <h1 id="books-title">Two books on AI agents in Go</h1>
-      <p class="lede"><cite>Building AI Agents in Go</cite> ends with one agent in production. <cite>Running Go Agents in Production</cite> starts there, with what a company needs before it lets agents act for its people: identity, approval, audit, budgets, and a way to stop them.</p>
+      <h1 id="books-title">Books on Go and AI agents</h1>
+      <p class="lede"><cite>Building AI Agents in Go</cite> ends with one agent in production. <cite>Running Go Agents in Production</cite> starts there, with what a company needs before it lets agents act for its people: identity, approval, audit, budgets, and a way to stop them. <a href="#standard-library"><cite>The Go Standard Library</cite></a> is a reference to the packages that both are built on.</p>
     </header>
     <ol class="books-list">
       {{- range $i, $b := .Books}}
@@ -27,6 +27,46 @@
       </li>
       {{- end}}
     </ol>
+  </div>
+</section>
+
+<section class="section alt books-reference" id="standard-library" aria-labelledby="stdlib-title">
+  <div class="wrap">
+    <div class="books-ref-grid">
+      <div class="books-cover"><picture>
+        <source type="image/avif" srcset="/img/cover3-360.avif 360w, /img/cover3-540.avif 540w, /img/cover3-720.avif 720w" sizes="(min-width: 860px) 340px, (min-width: 600px) 270px, 60vw">
+        <source type="image/webp" srcset="/img/cover3-360.webp 360w, /img/cover3-540.webp 540w, /img/cover3-720.webp 720w" sizes="(min-width: 860px) 340px, (min-width: 600px) 270px, 60vw">
+        <img src="/img/cover3-720.jpg" width="720" height="888" loading="lazy" decoding="async" alt="The cover of The Go Standard Library: a mosaic Go gopher between teal title and author panels.">
+      </picture></div>
+      <div class="books-ref-text">
+        <p class="part-label">Reference · Out now</p>
+        <h2 id="stdlib-title">The Go Standard Library</h2>
+        <p class="books-sub">A Practical Reference for Idiomatic Go Programming</p>
+        <p>Why can a successful write leave the destination empty? When can a copy bypass the method you wrote to count bytes? What can you still rely on after an error? This book explains how Go’s packages behave, what they guarantee, and where those guarantees end.</p>
+        <p>The agent books use the standard library to build one thing. This one explains the library itself: look up one operation, or read it in order. You should already know how to program, but not Go: the first seven chapters teach the language.</p>
+        <ul class="facts">
+          <li>50 chapters in 14 parts, 2,397 pages</li>
+          <li>725 example groups you can run</li>
+          <li>371 diagrams</li>
+          <li>Go 1.27</li>
+        </ul>
+        <p class="books-links">
+          <a class="button primary" href="https://blackwellsystems.gumroad.com/l/go-standard-library">Buy on Gumroad</a>
+          <a class="button primary" href="https://leanpub.com/the-go-standard-library">Buy on Leanpub</a>
+          <a class="button secondary" href="/sample/the-go-standard-library-sample.pdf">Free sample (PDF)</a>
+        </p>
+      </div>
+    </div>
+    <h3 class="books-ref-heading">What it covers</h3>
+    <ul class="formats">
+      <li><h4>The language and its contracts</h4><p>Values, functions, errors, generics and concurrency, then I/O, buffering, synchronization and context.</p></li>
+      <li><h4>Text, collections and numbers</h4><p>Formatting, strings, Unicode, regular expressions, sorting, maps, math, randomness and time.</p></li>
+      <li><h4>Files and data formats</h4><p>Filesystems, JSON, XML, CSV, binary encodings, compression and archives.</p></li>
+      <li><h4>Processes and the runtime</h4><p>Command-line programs, signals, memory, build information and reflection.</p></li>
+      <li><h4>Security and networking</h4><p>Hashes, encryption, signatures, certificates, TLS, TCP and UDP, HTTP and email.</p></li>
+      <li><h4>Applications and tooling</h4><p>Templates, images, databases, logging, testing, observability and source analysis.</p></li>
+    </ul>
+    <p class="books-ref-note">You get the PDF in five reading themes and the EPUB. The free sample has the preface, the introduction, the full contents, and the chapters on input and output and on buffering, 143 pages in all. The example code is free and open source (Apache 2.0) at <a href="https://github.com/blackwell-systems/go-standard-library-examples">github.com/blackwell-systems/go-standard-library-examples</a>.</p>
   </div>
 </section>
 {{- end}}
