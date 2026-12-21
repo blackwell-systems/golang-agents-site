@@ -3642,6 +3642,8 @@ body::after {
 .books-ref-text > h2 { margin: 0 0 var(--space-2); }
 .books-ref-text .books-links { margin-top: var(--space-5); }
 .books-ref-heading { margin: var(--space-6) 0 var(--space-4); }
+.books-ref-themes { display: block; line-height: 0; margin-top: var(--space-6); }
+.books-ref-themes img { width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
 .books-reference .formats h4 { margin: 0 0 0.4rem; }
 .books-ref-note { max-width: 46rem; margin-top: var(--space-5); }
 @media (min-width: 860px) {
