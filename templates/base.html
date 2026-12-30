@@ -75,6 +75,9 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+{{- if eq .Page.URL "/"}}
+{{template "winter" .}}
+{{- end}}
 
 <header class="site-header">
   <div class="wrap header-row">
@@ -1787,7 +1790,7 @@ per visitor, after some reading, and not at all after the offer's end.
 Adding #bundle to the address opens it right away. Without script the
 page is unchanged. */}}
 {{define "bundle" -}}
-<template id="bundle-popup">
+<template id="bundle">
 <dialog class="bundle" tabindex="-1" aria-labelledby="bundle-title" aria-describedby="bundle-text">
   <div class="bundle-lights" aria-hidden="true"></div>
   <button type="button" class="bundle-close" aria-label="Close">&times;</button>
@@ -1808,7 +1811,7 @@ page is unchanged. */}}
 </template>
 <script>
 (function () {
-  var tpl = document.getElementById("bundle-popup"), ends = Date.parse({{.Site.BundleEnds}});
+  var tpl = document.getElementById("bundle"), ends = Date.parse({{.Site.BundleEnds}});
   if (!tpl || !window.HTMLDialogElement || Date.now() >= ends) return;
   var KEY = "bundle-popup", asked = location.hash === "#bundle", started = false, timer;
   function seen() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -1954,4 +1957,41 @@ side of it; drafts on a path are skipped. */}}
         </ul>
       </nav>
 {{- end}}
+{{- end}}
+
+{{/* The winter strip above the header on the home page. It is part of the
+page, so it covers nothing and scrolls away. It leads to the bundle popup
+on the books page. Its script runs before the first paint, so the page
+doesn't jump, and leaves the strip out after the offer's end or once
+closed. */}}
+{{define "winter" -}}
+<aside class="winter" aria-label="Holiday offer" hidden>
+  <div class="winter-scene" aria-hidden="true"><i class="winter-trees"></i><i class="winter-lights"></i><i class="winter-lights is-odd"></i><div class="winter-snow"></div></div>
+  <div class="wrap winter-row">
+    <div class="winter-books" aria-hidden="true"><img src="/img/cover3-360.webp" width="360" height="444" alt=""><img src="/img/cover-360.webp" width="360" height="444" alt=""></div>
+    <p><a href="/books/#bundle"><strong>The Go Holiday Bundle</strong> <span>Two books, $49 through {{.Site.BundleEndsText}}</span></a></p>
+    <span class="winter-go" aria-hidden="true">Take a look</span>
+    <button type="button" class="winter-close" aria-label="Close the holiday offer">&times;</button>
+  </div>
+</aside>
+<script>
+(function () {
+  var bar = document.querySelector(".winter"), KEY = "winter-strip";
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  if (Date.now() >= Date.parse({{.Site.BundleEnds}})) return;
+  var snow = bar.querySelector(".winter-snow");
+  for (var i = 0; i < 46; i++) {
+    var f = document.createElement("i"), size = 1.5 + Math.random() * 3, t = 5 + Math.random() * 7;
+    f.style.cssText = "left:" + Math.random() * 100 + "%;top:" + Math.random() * 85 + "%;width:" + size + "px;height:" + size +
+      "px;opacity:" + (0.35 + Math.random() * 0.6) + ";--drift:" + (Math.random() * 36 - 18) + "px;animation-duration:" + t +
+      "s;animation-delay:-" + Math.random() * t + "s";
+    snow.appendChild(f);
+  }
+  bar.hidden = false;
+  bar.querySelector(".winter-close").addEventListener("click", function () {
+    try { localStorage.setItem(KEY, "closed"); } catch (e) {}
+    bar.remove();
+  });
+})();
+</script>
 {{- end}}
