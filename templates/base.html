@@ -1775,9 +1775,112 @@ document.querySelectorAll(".prose > table").forEach(function (t) {
   apply(/^[1-4]$/.test(s) ? s : "all");
 })();
 </script>
+{{- if or (eq .Page.URL "/book/") (eq .Page.URL "/books/")}}
+{{template "bundle" .}}
+{{- end}}
 </body>
 </html>
 {{end}}
+
+{{/* The bundle popup on the two pages that sell the books. It opens once
+per visitor, after some reading, and not at all after the offer's end.
+Adding #bundle to the address opens it right away. Without script the
+page is unchanged. */}}
+{{define "bundle" -}}
+<template id="bundle-popup">
+<dialog class="bundle" tabindex="-1" aria-labelledby="bundle-title" aria-describedby="bundle-text">
+  <div class="bundle-lights" aria-hidden="true"></div>
+  <button type="button" class="bundle-close" aria-label="Close">&times;</button>
+  <div class="bundle-stage" aria-hidden="true">
+    <svg class="bundle-ring" viewBox="0 0 400 400" focusable="false"><circle class="bundle-ring-line" cx="200" cy="200" r="186" pathLength="100"/><circle class="bundle-ring-light" cx="200" cy="200" r="186" pathLength="100"/></svg>
+    <div class="bundle-books">
+      <div class="bundle-book is-stdlib"><div class="bundle-turn"><i class="bundle-back"></i><i class="bundle-pages"></i><i class="bundle-top"></i><i class="bundle-spine"></i><picture><source type="image/avif" srcset="/img/cover3-540.avif"><img src="/img/cover3-540.webp" width="540" height="666" alt=""></picture></div></div>
+      <div class="bundle-book is-agents"><div class="bundle-turn"><i class="bundle-back"></i><i class="bundle-pages"></i><i class="bundle-top"></i><i class="bundle-spine"></i><picture><source type="image/avif" srcset="/img/cover-540.avif"><img src="/img/cover-540.webp" width="540" height="666" alt=""></picture></div></div>
+    </div>
+  </div>
+  <div class="bundle-copy">
+    <p class="bundle-kicker">The Go Holiday Bundle</p>
+    <h2 id="bundle-title">From the standard library to the agentic loop</h2>
+    <p id="bundle-text"><strong class="bundle-price">$49</strong><span>for both ebooks.<br><s>$78</s> separately.<br>Through {{.Site.BundleEndsText}}.</span></p>
+    <p class="bundle-act"><a class="button primary" href="{{.Page.Tracked .Site.BundleStore}}&amp;utm_content=popup">Get both books</a><button type="button" class="bundle-no">No thanks</button></p>
+  </div>
+</dialog>
+</template>
+<script>
+(function () {
+  var tpl = document.getElementById("bundle-popup"), ends = Date.parse({{.Site.BundleEnds}});
+  if (!tpl || !window.HTMLDialogElement || Date.now() >= ends) return;
+  var KEY = "bundle-popup", asked = location.hash === "#bundle", started = false, timer;
+  function seen() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function remember() { try { localStorage.setItem(KEY, "seen"); } catch (e) {} }
+  if (!asked && seen()) return;
+
+  function busy() {
+    var a = document.activeElement;
+    return document.hidden || document.querySelector("dialog[open]") ||
+      document.querySelector('.menu-toggle[aria-expanded="true"]') ||
+      (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
+  }
+  function stop() { clearTimeout(timer); removeEventListener("scroll", onScroll); }
+  function onScroll() {
+    if (scrollY > innerHeight * 1.5) start();
+  }
+  function start() {
+    if (started) return;
+    if (busy()) { clearTimeout(timer); timer = setTimeout(start, 4000); return; }
+    started = true;
+    stop();
+    var dlg = tpl.content.firstElementChild.cloneNode(true);
+    var lights = dlg.querySelector(".bundle-lights");
+    for (var i = 0; i < 26; i++) {
+      var l = document.createElement("i"), size = 2 + Math.random() * 4;
+      l.style.cssText = "left:" + (Math.random() * 100) + "%;width:" + size + "px;height:" + size +
+        "px;--drift:" + (Math.random() * 60 - 30) + "px;--glow:" + (0.25 + Math.random() * 0.6) +
+        ";animation-duration:" + (7 + Math.random() * 9) + "s;animation-delay:-" + (Math.random() * 16) + "s";
+      lights.appendChild(l);
+    }
+    document.body.appendChild(dlg);
+    // Both covers are ready before the books fly in.
+    var ready = [].map.call(dlg.querySelectorAll("img"), function (img) { return img.decode().catch(function () {}); });
+    Promise.all(ready).then(function () { open(dlg); });
+  }
+  function open(dlg) {
+    if (!asked && busy()) { setTimeout(function () { open(dlg); }, 4000); return; }
+    var root = document.documentElement, gap = innerWidth - root.clientWidth, books = dlg.querySelector(".bundle-books");
+    root.style.overflow = "hidden";
+    if (gap > 0) root.style.paddingRight = gap + "px"; // the page keeps its place without its scroll bar
+    dlg.showModal();
+    dlg.focus(); // not a button, so Enter does nothing by accident
+    remember();
+    dlg.addEventListener("close", function () {
+      root.style.overflow = root.style.paddingRight = "";
+      dlg.remove();
+    });
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg || e.target.closest(".bundle-close, .bundle-no, a")) dlg.close();
+    });
+    if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+      dlg.addEventListener("pointermove", function (e) {
+        var r = dlg.getBoundingClientRect();
+        books.style.setProperty("--ry", ((e.clientX - r.left) / r.width - 0.5) * 22 + "deg");
+        books.style.setProperty("--rx", (0.5 - (e.clientY - r.top) / r.height) * 14 + "deg");
+      });
+      dlg.addEventListener("pointerleave", function () {
+        books.style.setProperty("--ry", "0deg");
+        books.style.setProperty("--rx", "0deg");
+      });
+    }
+  }
+  if (asked) { start(); return; }
+  // Someone already on the way to the store needs no popup.
+  document.addEventListener("click", function (e) {
+    if (e.target.closest('a[href*="gumroad.com"], a[href*="leanpub.com"]')) { started = true; stop(); }
+  });
+  addEventListener("scroll", onScroll, { passive: true });
+  timer = setTimeout(start, 20000);
+})();
+</script>
+{{- end}}
 
 {{/* The loop-stage filter on the section pages and /guides/: hidden
 until the script at the end of the page shows it, so a reader without

@@ -76,6 +76,11 @@ const (
 	storeURL = "https://blackwellsystems.gumroad.com/l/go-agents"
 	// stdlibStoreURL sells The Go Standard Library.
 	stdlibStoreURL = "https://blackwellsystems.gumroad.com/l/go-standard-library"
+	// bundleStoreURL sells both released books together. The popup on
+	// the book pages links to it until bundleEnds.
+	bundleStoreURL = "https://blackwellsystems.gumroad.com/l/go-holiday-bundle"
+	bundleEnds     = "2027-01-01T00:00:00-07:00"
+	bundleEndsText = "December 31"
 )
 
 // section is one part of the site, with a directory under content/.

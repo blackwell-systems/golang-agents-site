@@ -19,6 +19,7 @@ import (
 // Site is what every template sees about the whole site.
 type Site struct {
 	URL, Name, Tagline, Author, Repo, Store, StdlibStore string
+	BundleStore, BundleEnds, BundleEndsText              string
 	CSS                                                  string // the stylesheet's path, with a version
 	Pages                                                []*Page
 	Sections                                             []*Section
@@ -73,6 +74,7 @@ func newSite(pages, held []*Page, paths []*Path, static string) (*Site, error) {
 	s := &Site{
 		URL: siteURL, Name: siteName, Tagline: siteTag, Author: author,
 		Repo: repoURL, Store: storeURL, StdlibStore: stdlibStoreURL,
+		BundleStore: bundleStoreURL, BundleEnds: bundleEnds, BundleEndsText: bundleEndsText,
 		CSS:   "/style.css?v=" + hex.EncodeToString(sum[:4]),
 		Pages: pages, Held: held, Paths: paths,
 	}

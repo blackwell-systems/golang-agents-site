@@ -3672,3 +3672,128 @@ body::after {
 /* On the home page the cover is larger, so book 2 keeps the card's proportion. */
 .home-book-grid .book-two-cover img { width: 6.5rem; }
 @media (max-width: 37.5rem) { .home-book-grid .book-two-cover img { width: 4rem; } }
+
+/* The bundle popup on the book pages (the "bundle" template in
+   base.html). It keeps the covers' night colors in every theme. The
+   books are boxes with the real covers on the front. */
+.bundle {
+  --w: 12.5rem;
+  --h: calc(var(--w) * 1.2328);
+  --d: 2.1rem;
+  width: min(58rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(233, 174, 85, 0.35);
+  border-radius: 14px;
+  overflow: hidden auto;
+  scrollbar-width: none; /* it still scrolls on a short screen */
+  background:
+    radial-gradient(38rem 26rem at 27% 52%, rgba(233, 174, 85, 0.2), transparent 70%),
+    linear-gradient(140deg, #0d2536, #040e19 70%);
+  color: #dad4c6;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.65);
+  overscroll-behavior: contain;
+}
+.bundle:focus { outline: none; }
+.bundle[open] { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; }
+.bundle::backdrop { background: rgba(2, 8, 15, 0.78); backdrop-filter: blur(5px); }
+.bundle-lights { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.bundle-lights i {
+  position: absolute;
+  top: -8px;
+  border-radius: 50%;
+  background: #ffd998;
+  box-shadow: 0 0 9px 1px rgba(255, 200, 110, 0.7);
+  opacity: 0;
+}
+.bundle-stage { position: relative; height: 27rem; perspective: 2000px; overflow-x: visible; overflow-y: clip; }
+.bundle-ring { position: absolute; inset: 0; margin: auto; width: 24.5rem; height: 24.5rem; transform: rotate(-90deg); }
+.bundle-ring circle { fill: none; }
+.bundle-ring-line { stroke: rgba(233, 174, 85, 0.5); stroke-width: 1.5; }
+.bundle-ring-light {
+  stroke: #ffe0a6;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 7 93;
+  filter: drop-shadow(0 0 7px #ffc05e);
+}
+.bundle-books, .bundle-book, .bundle-turn { position: absolute; transform-style: preserve-3d; }
+.bundle-books { inset: 0; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s ease-out; }
+.bundle-book { left: 50%; top: 50%; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); }
+.bundle-book.is-stdlib { --side: -1; --board: #1d4b49; --edge: #143634; transform: translate3d(-6.1rem, -0.7rem, 0) rotateZ(-3deg) rotateY(38deg); }
+.bundle-book.is-agents { --side: 1; --board: #0d2039; --edge: #081527; transform: translate3d(6.1rem, 0.9rem, 1.5rem) rotateZ(3deg) rotateY(-38deg); }
+.bundle-turn { inset: 0; }
+.bundle-turn > * { position: absolute; display: block; }
+.bundle-turn picture, .bundle-back { inset: 0; }
+.bundle-turn picture { transform: translateZ(calc(var(--d) / 2)); }
+.bundle-turn img { width: 100%; height: 100%; border-radius: 1px 3px 3px 1px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.bundle-back { background: var(--board); transform: translateZ(calc(var(--d) / -2)); box-shadow: 0 0 3rem 0.6rem rgba(0, 0, 0, 0.55); }
+.bundle-spine, .bundle-pages { top: 0; width: var(--d); height: 100%; left: calc(50% - var(--d) / 2); }
+.bundle-spine { background: linear-gradient(90deg, var(--edge), var(--board)); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.bundle-pages { width: calc(var(--d) - 6px); left: calc(50% - var(--d) / 2 + 3px); top: 0.2rem; height: calc(100% - 0.4rem); background: repeating-linear-gradient(90deg, #efe5cf 0 2px, #cfc3a8 2px 3px); transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 0.15rem)); }
+.bundle-top { left: 0; width: calc(100% - 0.15rem); height: calc(var(--d) - 6px); top: calc(50% - var(--d) / 2 + 3px); background: repeating-linear-gradient(0deg, #f5ecd8 0 2px, #d6cab0 2px 3px); transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 0.15rem)); }
+.bundle-copy { position: relative; padding: 2.5rem 2.75rem 2.5rem 0.75rem; }
+.bundle-copy p { margin: 0; }
+.bundle-copy .bundle-kicker { color: #e9ae55; font-family: var(--label); font-weight: 600; font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
+.bundle-copy h2 { margin: 0.75rem 0 1.4rem; color: #f3ead6; font-family: var(--display); font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: 0.01em; line-height: 1.22; }
+#bundle-text { display: flex; align-items: center; gap: 1.1rem; font-size: var(--fs-md); line-height: 1.5; }
+.bundle-price { color: #f2c079; font-family: var(--label); font-weight: 600; font-size: 3.6rem; line-height: 1; letter-spacing: -0.04em; }
+.bundle-copy .bundle-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 1.75rem; }
+.bundle .button.primary { background: #e9ae55; color: #1a1206; }
+.bundle .button.primary:hover { background: #f2c079; }
+.bundle-no { min-height: 3rem; padding: 0 0.9rem; border: 0; background: none; color: #a9b2bc; font: 500 var(--fs-md) var(--label); cursor: pointer; }
+.bundle-no:hover { color: #f3ead6; text-decoration: underline; text-underline-offset: 0.25em; }
+.bundle-close { position: absolute; z-index: 2; top: 0.75rem; right: 0.75rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgba(4, 14, 25, 0.45); color: #dad4c6; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.bundle-close:hover { color: #f2c079; }
+.bundle :is(a, button):focus-visible { outline: 2px solid #ffe0a6; outline-offset: 3px; }
+/* On a phone: a sheet at the bottom, with some of the page above it. */
+@media (max-width: 48rem) {
+  .bundle { --w: 7.8rem; --d: 1.35rem; width: 100vw; max-height: 88dvh; margin: auto 0 0; border-width: 1px 0 0; border-radius: 18px 18px 0 0; }
+  .bundle[open] { grid-template-columns: 1fr; }
+  .bundle-stage { height: 14.5rem; }
+  .bundle-ring { width: 13.5rem; height: 13.5rem; }
+  .bundle-book.is-stdlib { transform: translate3d(-4.1rem, -0.2rem, 0) rotateZ(-3deg) rotateY(38deg); }
+  .bundle-book.is-agents { transform: translate3d(4.1rem, 0.5rem, 1rem) rotateZ(3deg) rotateY(-38deg); }
+  .bundle-copy { padding: 0.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
+  .bundle-copy h2 { margin: 0.5rem 0 0.9rem; font-size: 1.35rem; }
+  .bundle-price { font-size: 3rem; }
+  .bundle-copy .bundle-act { margin-top: 1.1rem; }
+  .bundle-act .button { flex: 1; }
+}
+/* A phone on its side. */
+@media (min-width: 48.01rem) and (max-height: 29rem) {
+  .bundle { --w: 9.5rem; --d: 1.6rem; }
+  .bundle-stage { height: 20rem; }
+  .bundle-ring { width: 18.5rem; height: 18.5rem; }
+  .bundle-book.is-stdlib { transform: translate3d(-4.8rem, -0.4rem, 0) rotateZ(-3deg) rotateY(38deg); }
+  .bundle-book.is-agents { transform: translate3d(4.8rem, 0.7rem, 1rem) rotateZ(3deg) rotateY(-38deg); }
+  .bundle-copy { padding-block: 1rem; }
+  .bundle-copy h2 { margin: 0.4rem 0 0.8rem; font-size: 1.4rem; }
+  .bundle-copy .bundle-act { margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bundle[open] { animation: bundle-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .bundle[open]::backdrop { animation: bundle-fade 0.4s; }
+  .bundle-turn { animation: bundle-fly 1.5s cubic-bezier(0.16, 1, 0.3, 1) both, bundle-float 6s ease-in-out 1.5s infinite alternate; }
+  .is-agents .bundle-turn { animation-delay: 0.18s, 1.7s; animation-duration: 1.5s, 7s; }
+  .bundle-stage { animation: bundle-fade 0.5s both; }
+  .bundle-ring-line { stroke-dasharray: 100; animation: bundle-draw 1.5s 0.5s ease-in-out both; }
+  .bundle-ring-light { animation: bundle-fade 0.6s 1.7s both, bundle-loop 7s 1.7s linear infinite; }
+  .bundle-lights i { animation: bundle-fall 10s linear infinite; }
+  .bundle-copy > * { animation: bundle-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .bundle-copy > :nth-child(1) { animation-delay: 0.35s; }
+  .bundle-copy > :nth-child(2) { animation-delay: 0.45s; }
+  .bundle-copy > :nth-child(3) { animation-delay: 0.55s; }
+  .bundle-copy > :nth-child(4) { animation-delay: 0.65s; }
+}
+@keyframes bundle-in { from { opacity: 0; transform: translateY(2rem) scale(0.97); } }
+@keyframes bundle-fade { from { opacity: 0; } }
+@keyframes bundle-rise { from { opacity: 0; transform: translateY(0.9rem); } }
+/* No opacity here: animating it would flatten the books. */
+@keyframes bundle-fly { from { transform: translate3d(calc(var(--side) * 16rem), 5rem, -90rem) rotateY(calc(var(--side) * -300deg)); } to { transform: none; } }
+@keyframes bundle-float { to { transform: translateY(-0.55rem) rotateY(calc(var(--side) * 5deg)); } }
+@keyframes bundle-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes bundle-loop { to { stroke-dashoffset: -100; } }
+@keyframes bundle-fall { 0% { opacity: 0; transform: translateY(0); } 12%, 75% { opacity: var(--glow); } 100% { opacity: 0; transform: translate(var(--drift), 34rem); } }
