@@ -79,8 +79,8 @@ const (
 	// bundleStoreURL sells both released books together. The popup on
 	// the book pages links to it until bundleEnds.
 	bundleStoreURL = "https://blackwellsystems.gumroad.com/l/go-holiday-bundle"
-	bundleEnds     = "2027-01-01T00:00:00-07:00"
-	bundleEndsText = "December 31"
+	bundleEnds     = "2027-01-08T00:00:00-07:00"
+	bundleEndsText = "January 7"
 )
 
 // section is one part of the site, with a directory under content/.
